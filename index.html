@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Great Day Today — Pastel Fake Storefront</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdf8fb;
+      --surface: #ffffff;
+      --surface-2: #f7eef6;
+      --text: #2a2230;
+      --muted: #6e6178;
+      --border: #eadbe9;
+      --accent: #d96b9e;
+      --accent-2: #8c7ae6;
+      --mint: #57b89c;
+      --shadow: 0 12px 30px rgba(84, 58, 96, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 214, 234, 0.65), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(216, 206, 255, 0.55), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(206, 245, 232, 0.5), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .marquee {
+      background: linear-gradient(90deg, #f3a8c8, #cbb8ff, #9ce0cb, #f3a8c8);
+      color: #261c2c;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.55rem 1rem;
+      text-align: center;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(253, 248, 251, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: 0.14em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .fake-pill {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      background: var(--surface-2);
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex: 1 1 240px;
+      max-width: 380px;
+      justify-content: flex-end;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.58rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    .cart-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.58rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 1.5rem auto 1rem;
+      padding: 0 1.25rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #fff2f8 0%, #f4efff 55%, #eefaf5 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: clamp(1.75rem, 4vw, 3rem);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 1.35rem;
+      max-width: 60ch;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.78rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 2.25rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Neat clothing rows: 3 full items per row on desktop */
+    .rows-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .row-group-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .clothing-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 900px) {
+      .clothing-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .clothing-row { grid-template-columns: 1fr; }
+    }
+
+    /* Keep desktop rows strictly aligned to 3 outfit slots */
+    .row-slot-empty {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media (max-width: 900px) {
+      .row-slot-empty { display: none; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-media {
+      background: var(--surface-2);
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-media svg {
+      width: 100%;
+      height: 100%;
+      max-height: 190px;
+    }
+
+    .card-body {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #f5eefb;
+      color: var(--accent-2);
+    }
+
+    .badge.modest {
+      background: #e6f7f1;
+      color: #247a62;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .price { font-weight: 800; font-size: 0.98rem; }
+
+    .add-btn {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-btn:hover { background: var(--accent); }
+
+    footer {
+      margin-top: 3.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 2rem 1.25rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      padding: 0.6rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    /* Drawer & Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 34, 48, 0.35);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+    }
+
+    .backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(410px, 100vw);
+      height: 100vh;
+      background: var(--surface);
+      z-index: 60;
+      box-shadow: -12px 0 36px rgba(42, 34, 48, 0.14);
+      display: none;
+      flex-direction: column;
+      padding: 1.25rem;
+    }
+
+    .drawer.open { display: flex; }
+
+    .modal {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(520px, calc(100vw - 2rem));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      z-index: 70;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .modal.open { display: block; }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.7rem 0.85rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .qty-controls button {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: var(--text);
+      color: #fff;
+      padding: 0.72rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 90;
+      transition: transform 0.25s ease;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="marquee">
+    GREAT DAY TODAY PASTEL FAKE STORE · CUTE MODEST ROWS · NO REVEALING CLOTHES · PRETEND DEMO ONLY
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">GREAT DAY <span>TODAY</span> <span class="fake-pill">FAKE STORE</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#catalog">Clothes</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search cute hoodies, skirts, sets..." aria-label="Search clothing" />
+        <button id="openCartBtn" class="cart-btn" type="button">Bag (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-card">
+        <span class="eyebrow">Fake Storefront · Pastel Edition</span>
+        <h1>GREAT DAY TODAY — CUTE &amp; MODEST.</h1>
+        <p>
+          A pretend pastel clothing store arranged in neat rows—soft hoodies, boxy tees, long cardigans, pleated midi skirts, and full-coverage swim sets. Zero revealing pieces and no real checkout.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn-primary">Shop Cute Rows</a>
+          <button type="button" class="btn-ghost" id="fakeNoticeBtn">How Fake Checkout Works</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="section-head">
+        <h2>Clothing Rows</h2>
+        <span id="resultCount" style="color:var(--muted);font-size:0.9rem;font-weight:600;"></span>
+      </div>
+
+      <div id="filters" class="filters" role="tablist" aria-label="Clothing categories"></div>
+      <div id="rowsContainer" class="rows-wrap"></div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="hero-card" style="padding:1.75rem;">
+        <h2 style="margin:0 0 0.45rem;">About This Fake Store</h2>
+        <p style="margin:0;color:var(--muted);line-height:1.6;">
+          This is a parody/demo storefront for <strong>Great Day Today</strong> with a soft pastel aesthetic and real apparel photos (with automatic SVG fallbacks if a photo fails to load). All items are modest, full-coverage mock pieces stored only in your browser bag.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>GREAT DAY TODAY FAKE STORE</strong>
+        <div style="color:var(--muted);font-size:0.86rem;">Pretend pastel merch demo · No real orders placed.</div>
+      </div>
+      <form id="newsletterForm" class="newsletter-form">
+        <input id="newsletterEmail" type="email" required placeholder="you@example.com" aria-label="Email for fake drop alerts" />
+        <button type="submit" class="btn-primary" style="padding:0.6rem 1.05rem;">Join Fake Drop List</button>
+      </form>
+    </div>
+  </footer>
+
+  <div id="backdrop" class="backdrop"></div>
+
+  <aside id="cartDrawer" class="drawer" aria-label="Shopping Bag">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;">Your Fake Bag</h3>
+      <button id="closeCartBtn" class="btn-ghost" type="button" style="padding:0.4rem 0.75rem;">Close</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div style="border-top:1px solid var(--border);padding-top:0.9rem;">
+      <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:0.75rem;">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <button id="checkoutBtn" class="btn-primary" type="button" style="width:100%;justify-content:center;">Fake Checkout</button>
+    </div>
+  </aside>
+
+  <div id="quickModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+      <h3 id="modalTitle" style="margin:0;"></h3>
+      <button id="closeModalBtn" class="btn-ghost" type="button" style="padding:0.35rem 0.7rem;">Close</button>
+    </div>
+    <div id="modalArt" style="background:var(--surface-2);border-radius:16px;padding:1rem;display:flex;justify-content:center;margin-bottom:0.9rem;"></div>
+    <p id="modalDesc" style="margin:0 0 0.75rem;color:var(--muted);line-height:1.5;"></p>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong id="modalPrice" style="font-size:1.1rem;"></strong>
+      <button id="modalAddBtn" class="btn-primary" type="button">Add to Bag</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CATEGORIES = ["All", "Hoodies", "Tops", "Bottoms", "Skirts", "Dresses", "Modest Swim"];
+
+    const PRODUCTS = [
+      // Hoodies
+      { id: 1, name: "Cotton Candy Zip Hoodie", category: "Hoodies", price: 54, color: "#f9c5dc", stroke: "#b85d87", style: "hoodie", modest: true, img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80", desc: "Cozy brushed fleece zip-up with lined hood and deep pockets." },
+      { id: 2, name: "Lavender Cloud Cropped Fleece", category: "Hoodies", price: 52, color: "#d8cbff", stroke: "#6d58b8", style: "hoodie", modest: true, img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80", desc: "Relaxed pastel lilac pullover with ribbed cuffs and high collar." },
+      { id: 3, name: "Matcha Cream Oversized Hoodie", category: "Hoodies", price: 58, color: "#c9ebd9", stroke: "#488a6b", style: "hoodie", modest: true, img: "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=800&q=80", desc: "Soft mint-cream heavyweight hoodie cut generously past the hip." },
+      { id: 4, name: "Peach Sorbet Raglan Hoodie", category: "Hoodies", price: 50, color: "#ffd8c2", stroke: "#b86b46", style: "hoodie", modest: true, img: "https://images.unsplash.com/photo-1614975059251-992f11792b9f?auto=format&fit=crop&w=800&q=80", desc: "Everyday pastel peach hoodie with contrast raglan seams." },
+      { id: 5, name: "Baby Blue Ribbon Hoodie", category: "Hoodies", price: 56, color: "#c9e4ff", stroke: "#4b79ab", style: "hoodie", modest: true, img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80", desc: "Sky-blue fleece hoodie finished with satin drawstring ties." },
+      { id: 6, name: "Buttercream Thermal Hoodie", category: "Hoodies", price: 55, color: "#fff0bd", stroke: "#a88732", style: "hoodie", modest: true, img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80", desc: "Waffle-lined butter yellow hoodie for chilly mornings." },
+      { id: 33, name: "Periwinkle Sherpa Pullover", category: "Hoodies", price: 64, color: "#d5dfff", stroke: "#586bb5", style: "hoodie", modest: true, img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80", desc: "Plush pastel sherpa pullover with high funnel neck." },
+
+      // Tops
+      { id: 7, name: "Rosebud Boxy Crew Tee", category: "Tops", price: 32, color: "#fbcfe2", stroke: "#ad567d", style: "tee", modest: true, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80", desc: "High-crewneck organic cotton tee with soft pastel print." },
+      { id: 8, name: "Lilac Ribbed Long Sleeve", category: "Tops", price: 38, color: "#e0d4ff", stroke: "#6f59b5", style: "longsleeve", modest: true, img: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80", desc: "Full-coverage fitted pastel knit top with thumbhole cuffs." },
+      { id: 9, name: "Mint Peter Pan Blouse", category: "Tops", price: 42, color: "#cdeee0", stroke: "#438769", style: "tee", modest: true, img: "https://images.unsplash.com/photo-1564257631407-4deb25f3d8e5?auto=format&fit=crop&w=800&q=80", desc: "Button-up pastel blouse with a scalloped peter pan collar." },
+      { id: 10, name: "Strawberry Milk Cardigan", category: "Tops", price: 48, color: "#ffd3e6", stroke: "#b55880", style: "cardigan", modest: true, img: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80", desc: "Button-front knit cardigan with pearl-style buttons." },
+      { id: 11, name: "Periwinkle Mock-Neck Top", category: "Tops", price: 36, color: "#ced8ff", stroke: "#5466ad", style: "longsleeve", modest: true, img: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80", desc: "Soft stretch mock-neck tee for easy layering." },
+      { id: 12, name: "Vanilla Puff-Sleeve Tee", category: "Tops", price: 34, color: "#fff4d4", stroke: "#a3873b", style: "tee", modest: true, img: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80", desc: "Gentle puff sleeves and a modest crew neckline." },
+      { id: 34, name: "Sage Ribbed Tunic Top", category: "Tops", price: 40, color: "#d1ede0", stroke: "#468769", style: "longsleeve", modest: true, img: "https://images.unsplash.com/photo-1564257631407-4deb25f3d8e5?auto=format&fit=crop&w=800&q=80", desc: "Long-hem pastel tunic top for effortless layering." },
+      { id: 35, name: "Rose Quartz Knit Vest", category: "Tops", price: 44, color: "#fad0e3", stroke: "#ad567d", style: "cardigan", modest: true, img: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80", desc: "Button-front sweater vest worn over collared shirts." },
+
+      // Bottoms
+      { id: 13, name: "Sakura Wide-Leg Trousers", category: "Bottoms", price: 62, color: "#f8cfe0", stroke: "#a85679", style: "pants", modest: true, img: "https://images.unsplash.com/photo-1594633312681-425c7b81e100?auto=format&fit=crop&w=800&q=80", desc: "High-waisted pleated trousers with a breezy straight drape." },
+      { id: 14, name: "Wisteria Lounge Joggers", category: "Bottoms", price: 46, color: "#ddd1ff", stroke: "#6d58b8", style: "pants", modest: true, img: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=800&q=80", desc: "Elastic-cuff pastel joggers with a soft brushed interior." },
+      { id: 15, name: "Pistachio Linen Pants", category: "Bottoms", price: 60, color: "#cfead9", stroke: "#458567", style: "pants", modest: true, img: "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=800&q=80", desc: "Full-length pastel green trousers with drawstring waist." },
+      { id: 16, name: "Powder Blue Corduroy Pants", category: "Bottoms", price: 64, color: "#cce4fc", stroke: "#4b75a3", style: "pants", modest: true, img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80", desc: "Fine-wale pastel blue corduroy with relaxed leg." },
+      { id: 17, name: "Oatmeal Pleated Culottes", category: "Bottoms", price: 54, color: "#f3e7d8", stroke: "#967d62", style: "pants", modest: true, img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80", desc: "Midi-length wide culottes with structured front pleats." },
+      { id: 18, name: "Blush Chino Cargo Pants", category: "Bottoms", price: 66, color: "#f9d6e4", stroke: "#a85e7e", style: "pants", modest: true, img: "https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=800&q=80", desc: "Utility-inspired pastel pants with side flap pockets." },
+      { id: 36, name: "Lavender Straight Jeans", category: "Bottoms", price: 68, color: "#dcd2ff", stroke: "#6954b3", style: "pants", modest: true, img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80", desc: "Full-length pastel denim with mid-to-high rise." },
+
+      // Skirts
+      { id: 19, name: "Petal Pleated Midi Skirt", category: "Skirts", price: 52, color: "#f9c6dc", stroke: "#b0587f", style: "skirt", modest: true, img: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=800&q=80", desc: "Flowing accordion-pleated midi skirt with elastic waistband." },
+      { id: 20, name: "Lilac Tiered Maxi Skirt", category: "Skirts", price: 58, color: "#dcd0ff", stroke: "#6954b3", style: "skirt", modest: true, img: "https://images.unsplash.com/photo-1592301933927-35b597393c0a?auto=format&fit=crop&w=800&q=80", desc: "Full-length tiered pastel skirt with built-in lining." },
+      { id: 21, name: "Matcha A-Line Skirt", category: "Skirts", price: 49, color: "#c9ebd8", stroke: "#438566", style: "skirt", modest: true, img: "https://images.unsplash.com/photo-1577900232427-18219b9166a0?auto=format&fit=crop&w=800&q=80", desc: "Structured knee-to-midi A-line skirt in soft sage-mint." },
+      { id: 22, name: "Sky Gingham Midi Skirt", category: "Skirts", price: 50, color: "#cbe3fc", stroke: "#4974a3", style: "skirt", modest: true, img: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=800&q=80", desc: "Classic pastel check skirt with side pockets." },
+      { id: 23, name: "Lemon Satin Midi Skirt", category: "Skirts", price: 55, color: "#fff1c2", stroke: "#a68835", style: "skirt", modest: true, img: "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=800&q=80", desc: "Bias-cut matte satin midi skirt with modest drape." },
+      { id: 24, name: "Mauve Button-Front Skirt", category: "Skirts", price: 53, color: "#ebd2e8", stroke: "#91638c", style: "skirt", modest: true, img: "https://images.unsplash.com/photo-1562137369-1a1a0bc66744?auto=format&fit=crop&w=800&q=80", desc: "Full-length button-down pastel skirt with soft movement." },
+      { id: 37, name: "Peach Scallop Midi Skirt", category: "Skirts", price: 56, color: "#ffd9c4", stroke: "#b36844", style: "skirt", modest: true, img: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=800&q=80", desc: "Modest pastel midi skirt with clean A-line drape." },
+
+      // Dresses
+      { id: 25, name: "Blush Long-Sleeve Midi Dress", category: "Dresses", price: 74, color: "#fad0e2", stroke: "#ad587d", style: "dress", modest: true, img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80", desc: "Modest crewneck midi dress with gentle bishop sleeves." },
+      { id: 26, name: "Iris Tiered Maxi Dress", category: "Dresses", price: 78, color: "#ded3ff", stroke: "#6853b0", style: "dress", modest: true, img: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80", desc: "Full-coverage pastel maxi with ruffled hem and tie belt." },
+      { id: 27, name: "Seafoam Shirt Dress", category: "Dresses", price: 70, color: "#ccece0", stroke: "#418266", style: "dress", modest: true, img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80", desc: "Button-front collared shirt dress hitting mid-calf." },
+      { id: 28, name: "Apricot Sweater Dress", category: "Dresses", price: 72, color: "#ffd9c4", stroke: "#b36844", style: "dress", modest: true, img: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=80", desc: "Relaxed ribbed knit dress with high neckline." },
+      { id: 38, name: "Mint Tiered Midi Dress", category: "Dresses", price: 76, color: "#cdeee0", stroke: "#438769", style: "dress", modest: true, img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80", desc: "Full-coverage pastel dress with soft elbow-length sleeves." },
+      { id: 39, name: "Honeycomb Collar Dress", category: "Dresses", price: 75, color: "#fff0bd", stroke: "#a88732", style: "dress", modest: true, img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80", desc: "Structured modest midi dress in warm buttercream." },
+
+      // Modest Swim (100% full-coverage, no cutouts or revealing cuts)
+      { id: 29, name: "Pink Rashguard & Swim Skirt Set", category: "Modest Swim", price: 68, color: "#f8c7dc", stroke: "#ad587d", style: "swimset", modest: true, img: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=800&q=80", desc: "Long-sleeve UPF 50+ rashguard paired with a full flare swim skirt." },
+      { id: 32, name: "Sky Pleated Swim Skirt", category: "Modest Swim", price: 44, color: "#cce4fc", stroke: "#4974a3", style: "skirt", modest: true, img: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=800&q=80", desc: "Chlorine-resistant pleated swim skirt with attached shorts." },
+      { id: 40, name: "Buttercream Long-Sleeve Rashguard", category: "Modest Swim", price: 48, color: "#fff0bd", stroke: "#a88732", style: "swimset", modest: true, img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80", desc: "Full-length pastel swim top with UPF protection." },
+      { id: 41, name: "Berry Modest Swim Romper", category: "Modest Swim", price: 64, color: "#f6c6dc", stroke: "#ad567d", style: "swimset", modest: true, img: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80", desc: "High-neck full-coverage swim romper with short sleeves." }
+    ];
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let quickProductId = null;
+    let cart = loadCart();
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem("slayer_pastel_fake_cart");
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem("slayer_pastel_fake_cart", JSON.stringify(cart));
+      } catch {}
+    }
+
+    function garmentSvg(item) {
+      const { color: c, stroke: s, style } = item;
+      if (style === "skirt") {
+        return `<svg viewBox="0 0 180 130" fill="none" aria-hidden="true">
+          <rect x="44" y="16" width="92" height="14" rx="7" fill="${s}" opacity="0.28"/>
+          <path d="M46 30 L134 30 L154 114 Q90 122 26 114 Z" fill="${c}" stroke="${s}" stroke-width="2.5"/>
+          <path d="M72 30 L64 114 M90 30 L90 116 M108 30 L116 114" stroke="${s}" stroke-width="1.5" opacity="0.55"/>
+        </svg>`;
+      }
+      if (style === "pants") {
+        return `<svg viewBox="0 0 180 130" fill="none" aria-hidden="true">
+          <rect x="46" y="14" width="88" height="15" rx="7" fill="${c}" stroke="${s}" stroke-width="2.5"/>
+          <path d="M48 29 L132 29 L138 118 L98 118 L90 64 L82 118 L42 118 Z" fill="${c}" stroke="${s}" stroke-width="2.5"/>
+        </svg>`;
+      }
+      if (style === "dress" || style === "swimset") {
+        return `<svg viewBox="0 0 180 130" fill="none" aria-hidden="true">
+          <path d="M68 14 Q90 26 112 14 L138 38 L124 52 L112 42 L136 116 Q90 124 44 116 L68 42 L56 52 L42 38 Z" fill="${c}" stroke="${s}" stroke-width="2.5"/>
+          <circle cx="90" cy="18" r="7" fill="#fff" stroke="${s}" stroke-width="2"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 180 130" fill="none" aria-hidden="true">
+        <path d="M64 16 Q90 30 116 16 L148 44 L132 62 L118 50 L118 116 L62 116 L62 50 L48 62 L32 44 Z" fill="${c}" stroke="${s}" stroke-width="2.5"/>
+        <path d="M74 18 Q90 34 106 18" stroke="${s}" stroke-width="2" fill="none"/>
+      </svg>`;
+    }
+
+    function garmentMedia(item) {
+      const safeName = item.name.replace(/"/g, "&quot;");
+      const fallback = garmentSvg(item).replace(/"/g, "&quot;");
+      return `<img src="${item.img}" alt="${safeName}" loading="lazy" onerror="this.outerHTML='${fallback}'" />`;
+    }
+
+    function renderFilters() {
+      const wrap = document.getElementById("filters");
+      wrap.innerHTML = CATEGORIES.map((cat) => {
+        const count = cat === "All" ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === cat).length;
+        const active = cat === activeCategory ? "active" : "";
+        return `<button type="button" class="filter-pill ${active}" data-cat="${cat}">${cat} (${count})</button>`;
+      }).join("");
+
+      wrap.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderRows();
+        });
+      });
+    }
+
+    function renderRows() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchesCat = activeCategory === "All" || p.category === activeCategory;
+        const matchesQuery = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      document.getElementById("resultCount").textContent = `${filtered.length} modest pieces`;
+
+      const container = document.getElementById("rowsContainer");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="hero-card" style="text-align:center;padding:2rem;">No matching pastel pieces found.</div>`;
+        return;
+      }
+
+      const groups = activeCategory === "All"
+        ? CATEGORIES.filter((c) => c !== "All")
+        : [activeCategory];
+
+      const fullRows = [];
+      const leftovers = [];
+
+      for (const group of groups) {
+        const items = filtered.filter((p) => p.category === group);
+        if (!items.length) continue;
+
+        for (let i = 0; i < items.length; i += 3) {
+          const chunk = items.slice(i, i + 3);
+          const label = i === 0 ? group : `${group} · Row ${Math.floor(i / 3) + 1}`;
+          if (chunk.length === 3) {
+            fullRows.push({ label, items: chunk });
+          } else {
+            leftovers.push(...chunk.map((item) => ({ item, group })));
+          }
+        }
+      }
+
+      for (let i = 0; i + 2 < leftovers.length; i += 3) {
+        const trio = leftovers.slice(i, i + 3);
+        const uniqueGroups = [...new Set(trio.map((t) => t.group))];
+        fullRows.push({
+          label: uniqueGroups.join(" & "),
+          items: trio.map((t) => t.item)
+        });
+      }
+
+      const remainder = leftovers.slice(leftovers.length - (leftovers.length % 3));
+      if (remainder.length) {
+        const uniqueGroups = [...new Set(remainder.map((t) => t.group))];
+        fullRows.push({
+          label: uniqueGroups.join(" & "),
+          items: remainder.map((t) => t.item)
+        });
+      }
+
+      const html = fullRows.map((row) => {
+        const missingSlots = Math.max(0, 3 - row.items.length);
+        const emptySlots = Array.from({ length: missingSlots }, () =>
+          `<div class="row-slot-empty" aria-hidden="true"></div>`
+        ).join("");
+        return `<div>
+          <h3 class="row-group-title">${row.label}</h3>
+          <div class="clothing-row">
+            ${row.items.map((item) => `
+              <article class="card">
+                <div class="card-media" data-qv="${item.id}">${garmentMedia(item)}</div>
+                <div class="card-body">
+                  <div class="badge-row">
+                    <span class="badge">${item.category}</span>
+                    <span class="badge modest">Full Coverage</span>
+                  </div>
+                  <h4 class="card-title">${item.name}</h4>
+                  <p class="card-desc">${item.desc}</p>
+                  <div class="card-foot">
+                    <span class="price">$${item.price.toFixed(2)}</span>
+                    <button type="button" class="add-btn" data-add="${item.id}">Add to Bag</button>
+                  </div>
+                </div>
+              </article>
+            `).join("")}
+            ${emptySlots}
+          </div>
+        </div>`;
+      }).join("");
+
+      container.innerHTML = html;
+
+      container.querySelectorAll("[data-add]").forEach((btn) => {
+        btn.addEventListener("click", () => addToCart(Number(btn.dataset.add)));
+      });
+      container.querySelectorAll("[data-qv]").forEach((el) => {
+        el.addEventListener("click", () => openQuickView(Number(el.dataset.qv)));
+      });
+    }
+
+    function addToCart(id) {
+      const item = PRODUCTS.find((p) => p.id === id);
+      if (!item) return;
+      const existing = cart.find((c) => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      saveCart();
+      renderCart();
+      showToast(`Added "${item.name}" to fake bag.`);
+    }
+
+    function updateQty(id, delta) {
+      const entry = cart.find((c) => c.id === id);
+      if (!entry) return;
+      entry.qty += delta;
+      if (entry.qty <= 0) cart = cart.filter((c) => c.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, c) => sum + c.qty, 0);
+      const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("cartSubtotal").textContent = `$${subtotal.toFixed(2)}`;
+
+      const list = document.getElementById("cartItems");
+      if (!cart.length) {
+        list.innerHTML = `<p style="color:var(--muted);">Your fake bag is empty.</p>`;
+        return;
+      }
+      list.innerHTML = cart.map((c) => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;">${c.name}</div>
+            <div style="color:var(--muted);font-size:0.82rem;">$${(c.price * c.qty).toFixed(2)}</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" data-dec="${c.id}">-</button>
+            <span style="font-weight:700;min-width:1.2rem;text-align:center;">${c.qty}</span>
+            <button type="button" data-inc="${c.id}">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-dec]").forEach((b) => b.addEventListener("click", () => updateQty(Number(b.dataset.dec), -1)));
+      list.querySelectorAll("[data-inc]").forEach((b) => b.addEventListener("click", () => updateQty(Number(b.dataset.inc), 1)));
+    }
+
+    function openQuickView(id) {
+      const item = PRODUCTS.find((p) => p.id === id);
+      if (!item) return;
+      quickProductId = id;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalArt").innerHTML = garmentMedia(item);
+      document.getElementById("modalDesc").textContent = `${item.desc} (Full-coverage pastel cut.)`;
+      document.getElementById("modalPrice").textContent = `$${item.price.toFixed(2)}`;
+      document.getElementById("backdrop").classList.add("open");
+      document.getElementById("quickModal").classList.add("open");
+    }
+
+    function closeOverlays() {
+      document.getElementById("backdrop").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("quickModal").classList.remove("open");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Great Day Today pastel fake storefront ready
+      renderFilters();
+      renderRows();
+      renderCart();
+
+      document.getElementById("searchInput")?.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderRows();
+      });
+
+      document.getElementById("openCartBtn")?.addEventListener("click", () => {
+        document.getElementById("backdrop").classList.add("open");
+        document.getElementById("cartDrawer").classList.add("open");
+      });
+
+      document.getElementById("closeCartBtn")?.addEventListener("click", closeOverlays);
+      document.getElementById("closeModalBtn")?.addEventListener("click", closeOverlays);
+      document.getElementById("backdrop")?.addEventListener("click", closeOverlays);
+
+      document.getElementById("modalAddBtn")?.addEventListener("click", () => {
+        if (quickProductId !== null) addToCart(quickProductId);
+        closeOverlays();
+      });
+
+      document.getElementById("fakeNoticeBtn")?.addEventListener("click", () => {
+        showToast("100% fake demo: items stay in your browser bag only, no payment is collected.");
+      });
+
+      document.getElementById("checkoutBtn")?.addEventListener("click", () => {
+        if (!cart.length) {
+          showToast("Your fake bag is empty.");
+          return;
+        }
+        showToast("Fake checkout complete — no real Great Day Today order was placed.");
+        cart = [];
+        saveCart();
+        renderCart();
+        closeOverlays();
+      });
+
+      document.getElementById("newsletterForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("newsletterEmail").value.trim();
+        showToast(`Subscribed ${email} to the fake pastel drop list.`);
+        e.target.reset();
+      });
+    });
+  </script>
+</body>
+</html>
